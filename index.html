@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bento Box Life | Fine Art Photography</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Montserrat:wght@700&family=Lora:ital@0;1&display=swap');
+        
+        :root {
+            --bg-creme: #f4eee9; /* Matching the screenshot background */
+            --accent-red: #cc3333;
+        }
+
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: var(--bg-creme); 
+            color: #333; 
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        /* 3D Film Reel - Maximum Scale */
+        .carousel-wrapper {
+            width: 100%;
+            height: 85vh;
+            perspective: 2500px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: transparent;
+            margin-top: 20px;
+        }
+
+        .reel {
+            width: 700px;
+            height: 450px;
+            position: relative;
+            transform-style: preserve-3d;
+            animation: rotateReel 50s linear infinite;
+        }
+
+        .reel:hover { animation-play-state: paused; }
+
+        .reel div {
+            position: absolute;
+            width: 700px;
+            height: 450px;
+            left: 0;
+            top: 0;
+            cursor: pointer;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+            border: 4px solid white;
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        /* 3D Spacing for 8 Photos */
+        .reel div:nth-child(1) { transform: rotateY(0deg) translateZ(900px); }
+        .reel div:nth-child(2) { transform: rotateY(45deg) translateZ(900px); }
+        .reel div:nth-child(3) { transform: rotateY(90deg) translateZ(900px); }
+        .reel div:nth-child(4) { transform: rotateY(135deg) translateZ(900px); }
+        .reel div:nth-child(5) { transform: rotateY(180deg) translateZ(900px); }
+        .reel div:nth-child(6) { transform: rotateY(225deg) translateZ(900px); }
+        .reel div:nth-child(7) { transform: rotateY(270deg) translateZ(900px); }
+        .reel div:nth-child(8) { transform: rotateY(315deg) translateZ(900px); }
+
+        @keyframes rotateReel {
+            from { transform: rotateY(0deg); }
+            to { transform: rotateY(360deg); }
+        }
+
+        .reel img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* Header UI matching Screenshot */
+        .header-banner {
+            background: transparent;
+            padding: 2rem;
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            align-items: center;
+        }
+
+        .logo-main {
+            height: 60px;
+            width: auto;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+        }
+
+        /* Modal Overlays */
+        .full-modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(255, 255, 255, 0.98);
+            z-index: 1000;
+            display: none;
+            overflow-y: auto;
+        }
+
+        .admin-cog {
+            position: fixed;
+            bottom: 25px;
+            left: 25px;
+            z-index: 500;
+            opacity: 0.4;
+            transition: opacity 0.3s, transform 0.5s;
+        }
+        .admin-cog:hover { opacity: 1; transform: rotate(90deg); }
+
+        #sideMenu {
+            position: fixed;
+            left: -350px;
+            top: 0;
+            width: 350px;
+            height: 100vh;
+            background: white;
+            z-index: 2000;
+            transition: left 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 20px 0 50px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sidebar Menu -->
+    <div id="sideMenu" class="p-12">
+        <div class="flex justify-between items-center mb-16">
+            <span class="text-[10px] font-bold uppercase tracking-widest text-gray-400">Navigation</span>
+            <button onclick="toggleMenu()" class="text-xl">✕</button>
+        </div>
+        <div class="flex flex-col space-y-10 text-sm font-bold uppercase tracking-[0.4em]">
+            <a href="#gallery" onclick="toggleMenu()" class="hover:text-red-600">Website</a>
+            <a href="#" onclick="toggleMenu()" class="hover:text-red-600">Assets</a>
+            <a href="#" onclick="toggleMenu()" class="hover:text-red-600">Products & Services</a>
+            <a href="#" onclick="toggleMenu()" class="hover:text-red-600">Content & Memberships</a>
+            <a href="#" onclick="toggleMenu()" class="hover:text-red-600">Email Campaigns</a>
+            <a href="#" onclick="toggleMenu()" class="hover:text-red-600">Contacts</a>
+        </div>
+    </div>
+
+    <!-- Top Header (Screenshot Style) -->
+    <header class="header-banner">
+        <div>
+            <button onclick="toggleMenu()" class="p-3 hover:bg-black/5 rounded-full transition-colors">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+            </button>
+        </div>
+        <div class="flex flex-col items-center">
+            <!-- Points to temporary hosted logo. Later change to './BENTOBOX+LIFE+LOGO-WY.webp' -->
+            <img src="https://i.ibb.co/Xfqjshg/BENTOBOX-LIFE-LOGO-WY.webp" alt="Bento Box Life" class="logo-main mb-2">
+            <span class="text-[10px] text-gray-400 font-bold uppercase tracking-[0.6em]">A Little Slice of Life in Every Box.</span>
+        </div>
+        <div class="flex justify-end items-center space-x-4">
+            <div class="hidden lg:flex space-x-2">
+                <button class="w-6 h-6 bg-black/80 rounded-full flex items-center justify-center text-white text-[8px]">IG</button>
+                <button class="w-6 h-6 bg-black/80 rounded-full flex items-center justify-center text-white text-[8px]">FB</button>
+                <button class="w-6 h-6 bg-black/80 rounded-full flex items-center justify-center text-white text-[8px]">5K</button>
+            </div>
+            <button class="p-2">
+                <svg width="20" height="20" fill="none" stroke="black" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+            </button>
+        </div>
+    </header>
+
+    <!-- 3D Reel Hero -->
+    <section class="carousel-wrapper">
+        <div class="reel" id="heroReel">
+            <div onclick="openPurchaseView('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1200', 'Dolomite Peaks', 'A stunning high-altitude capture of the Italian Dolomites during golden hour.')">
+                <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=800">
+            </div>
+            <div onclick="openPurchaseView('https://images.unsplash.com/photo-1532978341072-c96b30171960?w=1200', 'Blood Moon Over Texas', 'A rare lunar eclipse captured from a remote field in Kyle, Texas.')">
+                <img src="https://images.unsplash.com/photo-1532978341072-c96b30171960?w=800">
+            </div>
+            <div onclick="openPurchaseView('https://images.unsplash.com/photo-1506318137071-a8e063b4b477?w=1200', 'Cosmic Dust', 'Deep space astrophotography revealing the nebulae of the Orion constellation.')">
+                <img src="https://images.unsplash.com/photo-1506318137071-a8e063b4b477?w=800">
+            </div>
+            <div onclick="openPurchaseView('https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=1200', 'The Last Glacier', 'Aerial landscape of the melting ice caps in the northern territories.')">
+                <img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=800">
+            </div>
+            <div onclick="openPurchaseView('https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=1200', 'Ancient Oaks', 'Morning sunlight filtering through centuries-old oak trees.')">
+                <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=800">
+            </div>
+            <div onclick="openPurchaseView('https://images.unsplash.com/photo-1501854140801-50d01698950b?w=1200', 'Sierra Ridge', 'High contrast monochrome capture of the Sierra Nevada Ridgeline.')">
+                <img src="https://images.unsplash.com/photo-1501854140801-50d01698950b?w=800">
+            </div>
+            <div onclick="openPurchaseView('https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=1200', 'The Mist', 'A quiet valley filled with morning fog in the Blue Ridge Mountains.')">
+                <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=800">
+            </div>
+            <div onclick="openPurchaseView('https://images.unsplash.com/photo-1483086431886-3590a88317fe?w=1200', 'Macro Geometry', 'Frozen water molecules captured with a 100mm macro lens.')">
+                <img src="https://images.unsplash.com/photo-1483086431886-3590a88317fe?w=800">
+            </div>
+        </div>
+    </section>
+
+    <!-- Buying Gallery Modal -->
+    <div id="purchaseModal" class="full-modal">
+        <div class="flex flex-col lg:flex-row min-h-screen">
+            <div class="lg:w-3/5 bg-zinc-900 flex items-center justify-center p-6 lg:p-12 relative">
+                <button onclick="closeModals()" class="absolute top-8 left-8 text-white font-bold uppercase tracking-widest text-[10px] bg-white/10 px-4 py-2 rounded-full hover:bg-white/20 transition-all">✕ Back to Gallery</button>
+                <img id="purchaseImg" src="" class="max-w-full max-h-[85vh] shadow-2xl rounded-sm border-[10px] border-white/5">
+            </div>
+            <div class="lg:w-2/5 p-8 lg:p-20 flex flex-col justify-center">
+                <p class="text-[10px] text-red-600 font-bold uppercase tracking-[0.4em] mb-4">Official Print Edition</p>
+                <h2 id="purchaseTitle" class="text-4xl font-bold mb-6 tracking-tight">Photograph Title</h2>
+                <p id="purchaseDesc" class="serif-text text-gray-500 leading-relaxed mb-12 text-lg italic">Description goes here.</p>
+                
+                <div class="space-y-12">
+                    <div class="border-t border-gray-100 pt-8">
+                        <div class="flex justify-between items-center mb-6">
+                            <span class="font-bold uppercase text-[11px] tracking-widest">WhiteWall Premium</span>
+                            <span class="text-[9px] bg-black text-white px-2 py-1 rounded">PRO CHOICE</span>
+                        </div>
+                        <p class="text-[10px] text-gray-400 mb-4">Museum-grade acrylic glass or HD Metal prints. Shipped globally with gallery mounting.</p>
+                        <select id="whiteWallSize" class="w-full border p-4 text-xs font-bold outline-none mb-4 bg-gray-50 rounded">
+                            <option>Acrylic Glass Mount - 24" x 36" ($420.00)</option>
+                            <option>Ultra-HD Photo Print - 30" x 45" ($580.00)</option>
+                            <option>Solid Wood Frame - 16" x 24" ($295.00)</option>
+                        </select>
+                        <button onclick="window.open('https://www.whitewall.com')" class="w-full bg-black text-white py-5 text-[10px] font-bold uppercase tracking-[0.3em] hover:bg-zinc-800 transition-all">Order via WhiteWall</button>
+                    </div>
+                    <div class="border-t border-gray-100 pt-8">
+                        <div class="flex justify-between items-center mb-6">
+                            <span class="font-bold uppercase text-[11px] tracking-widest">Shutterfly Home</span>
+                        </div>
+                        <p class="text-[10px] text-gray-400 mb-4">High-quality canvas wraps and personalized gifts. Great for home decor.</p>
+                        <button onclick="window.open('https://www.shutterfly.com')" class="w-full border-2 border-black text-black py-5 text-[10px] font-bold uppercase tracking-[0.3em] hover:bg-black hover:text-white transition-all">Order via Shutterfly</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Panel -->
+    <div id="adminPanel" class="full-modal p-12 lg:p-24">
+        <div class="max-w-xl mx-auto">
+            <div id="adminAuth" class="text-center">
+                <img src="https://i.ibb.co/Xfqjshg/BENTOBOX-LIFE-LOGO-WY.webp" class="h-16 mx-auto mb-12">
+                <h2 class="text-xs font-bold uppercase tracking-[0.5em] mb-12">Admin Access Required</h2>
+                <input type="password" id="adminPass" placeholder="••••" class="w-full border-b-2 border-gray-200 py-6 text-center text-4xl outline-none focus:border-red-600 tracking-[1em] transition-all bg-transparent">
+                <button onclick="login()" class="w-full mt-12 bg-black text-white py-5 font-bold uppercase tracking-[0.3em] text-[10px]">Verify Identity</button>
+                <button onclick="closeModals()" class="mt-6 text-[10px] font-bold uppercase text-gray-300 tracking-widest">Go Back</button>
+            </div>
+            <div id="adminSettings" class="hidden">
+                <div class="flex justify-between items-center mb-16 border-b pb-8">
+                    <h2 class="text-xl font-bold tracking-tighter italic">BentoBox Settings</h2>
+                    <button onclick="logout()" class="text-[10px] font-bold uppercase text-red-500 underline">Exit Console</button>
+                </div>
+                <div class="bg-white p-8 rounded shadow-sm">
+                    <h3 class="text-[10px] font-bold uppercase tracking-widest text-gray-400 mb-6">Local Media Sync</h3>
+                    <button onclick="document.getElementById('folderPicker').click()" class="w-full border-2 border-dashed border-gray-200 py-8 rounded hover:border-black transition-all text-xs font-bold uppercase text-gray-400">
+                        + Select Source Folder (External Drive)
+                    </button>
+                    <input type="file" webkitdirectory directory class="hidden" id="folderPicker">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <button onclick="toggleAdmin()" class="admin-cog">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ccc" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+    </button>
+
+    <script>
+        function toggleMenu() {
+            const menu = document.getElementById('sideMenu');
+            menu.style.left = menu.style.left === '0px' ? '-350px' : '0px';
+        }
+        function openPurchaseView(src, title, desc) {
+            document.getElementById('purchaseImg').src = src;
+            document.getElementById('purchaseTitle').innerText = title;
+            document.getElementById('purchaseDesc').innerText = desc;
+            document.getElementById('purchaseModal').style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+        function toggleAdmin() {
+            document.getElementById('adminPanel').style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+        function closeModals() {
+            document.getElementById('purchaseModal').style.display = 'none';
+            document.getElementById('adminPanel').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+        function login() {
+            if (document.getElementById('adminPass').value === "Bento2026") { 
+                document.getElementById('adminAuth').style.display = 'none';
+                document.getElementById('adminSettings').style.display = 'block';
+            } else { alert("Unauthorized"); }
+        }
+        function logout() {
+            document.getElementById('adminAuth').style.display = 'block';
+            document.getElementById('adminSettings').style.display = 'none';
+            document.getElementById('adminPass').value = '';
+        }
+    </script>
+</body>
+</html>
