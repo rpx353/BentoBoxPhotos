@@ -23,29 +23,26 @@
             overflow-x: hidden;
         }
 
-        /* 3D Film Reel - Responsive Scaling */
+        .serif-text { font-family: 'Lora', serif; }
+
+        /* 3D Film Reel */
         .carousel-wrapper {
             width: 100%;
-            height: 75vh;
-            perspective: 2000px;
+            height: 80vh;
+            perspective: 2500px;
             overflow: hidden;
             display: flex;
             align-items: center;
             justify-content: center;
             background: transparent;
-            margin-top: 5vh;
         }
 
         .reel {
-            width: 300px; /* Base width for mobile */
-            height: 200px;
+            width: 600px;
+            height: 400px;
             position: relative;
             transform-style: preserve-3d;
-            animation: rotateReel 60s linear infinite;
-        }
-
-        @media (min-width: 1024px) {
-            .reel { width: 600px; height: 400px; }
+            animation: rotateReel 50s linear infinite;
         }
 
         .reel:hover { animation-play-state: paused; }
@@ -54,77 +51,71 @@
             position: absolute;
             width: 100%;
             height: 100%;
-            left: 0;
-            top: 0;
             cursor: pointer;
-            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
-            border: 4px solid white;
-            transition: transform 0.5s ease;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+            border: 8px solid white;
+            transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1);
             backface-visibility: hidden;
         }
 
-        /* Responsive 3D Math */
-        .reel div:nth-child(1) { transform: rotateY(0deg) translateZ(400px); }
-        .reel div:nth-child(2) { transform: rotateY(45deg) translateZ(400px); }
-        .reel div:nth-child(3) { transform: rotateY(90deg) translateZ(400px); }
-        .reel div:nth-child(4) { transform: rotateY(135deg) translateZ(400px); }
-        .reel div:nth-child(5) { transform: rotateY(180deg) translateZ(400px); }
-        .reel div:nth-child(6) { transform: rotateY(225deg) translateZ(400px); }
-        .reel div:nth-child(7) { transform: rotateY(270deg) translateZ(400px); }
-        .reel div:nth-child(8) { transform: rotateY(315deg) translateZ(400px); }
-
-        @media (min-width: 1024px) {
-            .reel div:nth-child(1) { transform: rotateY(0deg) translateZ(800px); }
-            .reel div:nth-child(2) { transform: rotateY(45deg) translateZ(800px); }
-            .reel div:nth-child(3) { transform: rotateY(90deg) translateZ(800px); }
-            .reel div:nth-child(4) { transform: rotateY(135deg) translateZ(800px); }
-            .reel div:nth-child(5) { transform: rotateY(180deg) translateZ(800px); }
-            .reel div:nth-child(6) { transform: rotateY(225deg) translateZ(800px); }
-            .reel div:nth-child(7) { transform: rotateY(270deg) translateZ(800px); }
-            .reel div:nth-child(8) { transform: rotateY(315deg) translateZ(800px); }
-        }
+        /* 3D Spacing for 8 Photos */
+        .reel div:nth-child(1) { transform: rotateY(0deg) translateZ(900px); }
+        .reel div:nth-child(2) { transform: rotateY(45deg) translateZ(900px); }
+        .reel div:nth-child(3) { transform: rotateY(90deg) translateZ(900px); }
+        .reel div:nth-child(4) { transform: rotateY(135deg) translateZ(900px); }
+        .reel div:nth-child(5) { transform: rotateY(180deg) translateZ(900px); }
+        .reel div:nth-child(6) { transform: rotateY(225deg) translateZ(900px); }
+        .reel div:nth-child(7) { transform: rotateY(270deg) translateZ(900px); }
+        .reel div:nth-child(8) { transform: rotateY(315deg) translateZ(900px); }
 
         @keyframes rotateReel {
             from { transform: rotateY(0deg); }
             to { transform: rotateY(360deg); }
         }
 
-        .reel img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
+        .reel img { width: 100%; height: 100%; object-fit: cover; }
 
         .header-banner {
-            background: transparent;
-            padding: 1.5rem;
+            padding: 2rem;
             display: grid;
-            grid-template-columns: 80px 1fr 80px;
+            grid-template-columns: 1fr auto 1fr;
             align-items: center;
-            max-width: 1600px;
-            margin: 0 auto;
         }
 
         .logo-main {
-            height: 50px;
+            height: 70px;
             width: auto;
-            object-fit: contain;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
         }
 
         .full-modal {
             position: fixed;
             inset: 0;
-            background: rgba(255, 255, 255, 0.99);
+            background: rgba(255, 255, 255, 0.98);
             z-index: 1000;
             display: none;
             overflow-y: auto;
         }
 
+        /* Drag & Drop Area */
+        #drop-area {
+            border: 2px dashed #ccc;
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+        #drop-area.highlight { border-color: var(--accent-red); background: #fff5f5; }
+
         .admin-cog {
             position: fixed;
-            bottom: 20px;
-            left: 20px;
+            bottom: 25px;
+            left: 25px;
             z-index: 500;
-            opacity: 0.2;
-            transition: opacity 0.3s;
+            opacity: 0.3;
+            transition: transform 0.5s;
         }
-        .admin-cog:hover { opacity: 1; }
+        .admin-cog:hover { opacity: 1; transform: rotate(90deg); }
 
         #sideMenu {
             position: fixed;
@@ -135,7 +126,21 @@
             background: white;
             z-index: 2000;
             transition: left 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-            box-shadow: 20px 0 50px rgba(0,0,0,0.05);
+            box-shadow: 20px 0 50px rgba(0,0,0,0.1);
+        }
+
+        /* Responsive Fixes */
+        @media (max-width: 1024px) {
+            .reel { width: 300px; height: 200px; }
+            .reel div { transform: translateZ(400px) !important; } /* Adjusting depth for mobile */
+            .reel div:nth-child(1) { transform: rotateY(0deg) translateZ(450px) !important; }
+            .reel div:nth-child(2) { transform: rotateY(45deg) translateZ(450px) !important; }
+            .reel div:nth-child(3) { transform: rotateY(90deg) translateZ(450px) !important; }
+            .reel div:nth-child(4) { transform: rotateY(135deg) translateZ(450px) !important; }
+            .reel div:nth-child(5) { transform: rotateY(180deg) translateZ(450px) !important; }
+            .reel div:nth-child(6) { transform: rotateY(225deg) translateZ(450px) !important; }
+            .reel div:nth-child(7) { transform: rotateY(270deg) translateZ(450px) !important; }
+            .reel div:nth-child(8) { transform: rotateY(315deg) translateZ(450px) !important; }
         }
     </style>
 </head>
@@ -147,11 +152,11 @@
             <span class="text-[10px] font-bold uppercase tracking-widest text-gray-400">Navigation</span>
             <button onclick="toggleMenu()" class="text-xl">✕</button>
         </div>
-        <div class="flex flex-col space-y-8 text-sm font-bold uppercase tracking-[0.4em]">
-            <a href="/" class="hover:text-red-600">Home</a>
+        <div class="flex flex-col space-y-10 text-sm font-bold uppercase tracking-[0.4em]">
             <a href="#" class="hover:text-red-600">Portfolio</a>
-            <a href="#" class="hover:text-red-600">Services</a>
-            <a href="#" class="hover:text-red-600">Memberships</a>
+            <a href="#" class="hover:text-red-600">Digital Assets</a>
+            <a href="#" class="hover:text-red-600">Print Shop</a>
+            <a href="#" class="hover:text-red-600">Membership</a>
             <a href="#" class="hover:text-red-600">Contact</a>
         </div>
     </div>
@@ -159,48 +164,49 @@
     <!-- Top Header -->
     <header class="header-banner">
         <div>
-            <button onclick="toggleMenu()" class="p-2 hover:bg-black/5 rounded-full">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="1.5"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+            <button onclick="toggleMenu()" class="p-3 hover:bg-black/5 rounded-full">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="black" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
             </button>
         </div>
         <div class="flex flex-col items-center">
-            <!-- UPDATED LOGO PATH: Points to the file in your GitHub repo -->
-            <img src="./BENTOBOX+LIFE+LOGO-WY.webp" onerror="this.src='https://i.ibb.co/Xfqjshg/BENTOBOX-LIFE-LOGO-WY.webp'" alt="Bento Box Life" class="logo-main mb-1">
-            <span class="text-[8px] md:text-[10px] text-gray-400 font-bold uppercase tracking-[0.5em] text-center">A Little Slice of Life in Every Box.</span>
+            <!-- RESTORED LOGO PATH -->
+            <img src="./BENTOBOX+LIFE+LOGO-WY.webp" onerror="this.src='https://i.ibb.co/Xfqjshg/BENTOBOX-LIFE-LOGO-WY.webp'" alt="Bento Box Life" class="logo-main mb-2">
+            <span class="text-[10px] text-gray-400 font-bold uppercase tracking-[0.6em]">A Little Slice of Life in Every Box.</span>
         </div>
-        <div class="flex justify-end items-center space-x-3">
-            <div class="hidden md:flex space-x-2">
-                <button class="w-6 h-6 bg-black rounded-full flex items-center justify-center text-white text-[7px] font-bold">IG</button>
-                <button class="w-6 h-6 bg-black rounded-full flex items-center justify-center text-white text-[7px] font-bold">FB</button>
+        <div class="flex justify-end items-center space-x-4">
+            <!-- RESTORED SOCIALS -->
+            <div class="hidden lg:flex space-x-2">
+                <a href="https://instagram.com" target="_blank" class="w-8 h-8 bg-black rounded-full flex items-center justify-center text-white text-[10px] font-bold hover:bg-red-600 transition-colors">IG</a>
+                <a href="https://facebook.com" target="_blank" class="w-8 h-8 bg-black rounded-full flex items-center justify-center text-white text-[10px] font-bold hover:bg-red-600 transition-colors">FB</a>
             </div>
             <button class="p-2">
-                <svg width="18" height="18" fill="none" stroke="black" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+                <svg width="20" height="20" fill="none" stroke="black" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
             </button>
         </div>
     </header>
 
-    <!-- 3D Reel -->
+    <!-- 3D Reel Hero -->
     <section class="carousel-wrapper">
         <div class="reel" id="heroReel">
-            <div onclick="openPurchaseView(this.querySelector('img').src, 'Dolomite Peaks', 'Italian Dolomites at golden hour.')">
+            <div onclick="openPurchaseView(this.querySelector('img').src, 'Dolomite Peaks', 'A stunning high-altitude capture.')">
                 <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=800">
             </div>
-            <div onclick="openPurchaseView(this.querySelector('img').src, 'Blood Moon', 'Rare lunar eclipse over Texas.')">
+            <div onclick="openPurchaseView(this.querySelector('img').src, 'Blood Moon', 'A rare lunar eclipse.')">
                 <img src="https://images.unsplash.com/photo-1532978341072-c96b30171960?w=800">
             </div>
-            <div onclick="openPurchaseView(this.querySelector('img').src, 'Cosmic Dust', 'Deep space nebulae capture.')">
+            <div onclick="openPurchaseView(this.querySelector('img').src, 'Cosmic Dust', 'Deep space astrophotography.')">
                 <img src="https://images.unsplash.com/photo-1506318137071-a8e063b4b477?w=800">
             </div>
-            <div onclick="openPurchaseView(this.querySelector('img').src, 'The Last Glacier', 'Melting ice caps aerial.')">
+            <div onclick="openPurchaseView(this.querySelector('img').src, 'The Last Glacier', 'Aerial landscape of the north.')">
                 <img src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=800">
             </div>
-            <div onclick="openPurchaseView(this.querySelector('img').src, 'Ancient Oaks', 'Morning sunlight in the woods.')">
+            <div onclick="openPurchaseView(this.querySelector('img').src, 'Ancient Oaks', 'Morning sunlight filtering.')">
                 <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=800">
             </div>
-            <div onclick="openPurchaseView(this.querySelector('img').src, 'Sierra Ridge', 'Monochrome mountain ridge.')">
+            <div onclick="openPurchaseView(this.querySelector('img').src, 'Sierra Ridge', 'High contrast monochrome.')">
                 <img src="https://images.unsplash.com/photo-1501854140801-50d01698950b?w=800">
             </div>
-            <div onclick="openPurchaseView(this.querySelector('img').src, 'The Mist', 'Blue Ridge Mountains fog.')">
+            <div onclick="openPurchaseView(this.querySelector('img').src, 'The Mist', 'Quiet valley fog.')">
                 <img src="https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?w=800">
             </div>
             <div onclick="openPurchaseView(this.querySelector('img').src, 'Macro Geometry', 'Frozen water molecules.')">
@@ -209,50 +215,73 @@
         </div>
     </section>
 
-    <!-- Modal View -->
+    <!-- Instagram Section Placeholder -->
+    <section class="max-w-7xl mx-auto px-6 py-24 border-t border-black/5">
+        <div class="flex justify-between items-end mb-12">
+            <div>
+                <h3 class="text-xs font-bold uppercase tracking-[0.4em] text-red-600 mb-2">Live Feed</h3>
+                <h2 class="text-4xl font-bold tracking-tighter">@BentoBoxLife</h2>
+            </div>
+            <a href="#" class="text-[10px] font-bold uppercase tracking-widest border-b-2 border-black pb-1">Follow on Instagram</a>
+        </div>
+        <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-2">
+            <!-- Placeholders for IG Feed -->
+            <div class="aspect-square bg-gray-200"></div>
+            <div class="aspect-square bg-gray-200"></div>
+            <div class="aspect-square bg-gray-200"></div>
+            <div class="aspect-square bg-gray-200"></div>
+            <div class="aspect-square bg-gray-200"></div>
+            <div class="aspect-square bg-gray-200"></div>
+        </div>
+    </section>
+
+    <!-- Purchase Modal -->
     <div id="purchaseModal" class="full-modal">
         <div class="flex flex-col lg:flex-row min-h-screen">
-            <div class="lg:w-3/5 bg-zinc-900 flex items-center justify-center p-6 relative">
-                <button onclick="closeModals()" class="absolute top-6 left-6 text-white text-[10px] font-bold uppercase tracking-widest bg-white/10 px-4 py-2 rounded-full">✕ Close</button>
-                <img id="purchaseImg" src="" class="max-w-full max-h-[80vh] shadow-2xl border-[8px] border-white/5">
+            <div class="lg:w-3/5 bg-zinc-900 flex items-center justify-center p-12 relative">
+                <button onclick="closeModals()" class="absolute top-8 left-8 text-white font-bold uppercase tracking-widest text-[10px] bg-white/10 px-6 py-3 rounded-full hover:bg-white/20">✕ Back</button>
+                <img id="purchaseImg" src="" class="max-w-full max-h-[85vh] shadow-2xl border-[12px] border-white/5">
             </div>
-            <div class="lg:w-2/5 p-8 lg:p-16 flex flex-col justify-center">
-                <p class="text-[10px] text-red-600 font-bold uppercase tracking-[0.4em] mb-4">Limited Edition</p>
-                <h2 id="purchaseTitle" class="text-3xl font-bold mb-4">Title</h2>
-                <p id="purchaseDesc" class="text-gray-500 italic mb-10">Description</p>
+            <div class="lg:w-2/5 p-12 lg:p-24 flex flex-col justify-center bg-white">
+                <h2 id="purchaseTitle" class="text-5xl font-bold mb-6 tracking-tight">Title</h2>
+                <p id="purchaseDesc" class="serif-text text-gray-500 text-xl italic mb-12">Description</p>
+                <button onclick="window.open('https://whitewall.com')" class="w-full bg-black text-white py-6 font-bold uppercase tracking-[0.3em] text-[10px] mb-4">Order Museum Print</button>
+                <button onclick="window.open('https://shutterfly.com')" class="w-full border-2 border-black py-6 font-bold uppercase tracking-[0.3em] text-[10px]">Order Home Decor</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ADMIN CONSOLE WITH DRAG & DROP -->
+    <div id="adminPanel" class="full-modal p-12 lg:p-24">
+        <div class="max-w-2xl mx-auto">
+            <div id="adminAuth">
+                <h2 class="text-center text-[10px] font-bold uppercase tracking-[0.6em] mb-12">Admin Identity Verification</h2>
+                <input type="password" id="adminPass" placeholder="••••" class="w-full border-b-2 border-gray-100 py-8 text-center text-5xl outline-none focus:border-red-600 transition-all bg-transparent mb-12">
+                <button onclick="login()" class="w-full bg-black text-white py-6 font-bold uppercase tracking-[0.3em] text-[10px]">Enter Console</button>
+                <button onclick="closeModals()" class="w-full mt-4 text-[10px] font-bold uppercase text-gray-400">Cancel</button>
+            </div>
+            <div id="adminSettings" class="hidden">
+                <div class="flex justify-between items-center mb-16">
+                    <h2 class="text-3xl font-bold tracking-tighter italic">BentoBox Manager</h2>
+                    <button onclick="logout()" class="text-[10px] font-bold uppercase text-red-500 underline">Logout</button>
+                </div>
                 
-                <div class="space-y-8">
-                    <div class="border-t pt-8">
-                        <span class="font-bold uppercase text-[10px] tracking-widest block mb-4">WhiteWall Premium</span>
-                        <button onclick="window.open('https://www.whitewall.com')" class="w-full bg-black text-white py-4 text-[10px] font-bold uppercase tracking-[0.2em]">Order Gallery Print</button>
-                    </div>
-                    <div class="border-t pt-8">
-                        <span class="font-bold uppercase text-[10px] tracking-widest block mb-4">Shutterfly Home</span>
-                        <button onclick="window.open('https://www.shutterfly.com')" class="w-full border-2 border-black text-black py-4 text-[10px] font-bold uppercase tracking-[0.2em]">Order Home Decor</button>
-                    </div>
+                <!-- RESTORED DRAG & DROP LANDING PAD -->
+                <div id="drop-area">
+                    <form class="my-form">
+                        <p class="text-sm font-bold uppercase tracking-widest mb-4">Upload New Masterworks</p>
+                        <input type="file" id="fileElem" multiple accept="image/*" onchange="handleFiles(this.files)" class="hidden">
+                        <label class="cursor-pointer bg-red-600 text-white px-8 py-4 rounded-full text-[10px] font-bold uppercase tracking-widest hover:bg-red-700" for="fileElem">Select from computer</label>
+                        <p class="mt-6 text-[10px] text-gray-400 uppercase tracking-widest">or drag and drop files here</p>
+                    </form>
+                    <div id="gallery" class="mt-8 grid grid-cols-4 gap-4"></div>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Admin Logic -->
-    <div id="adminPanel" class="full-modal p-8">
-        <div class="max-w-md mx-auto mt-20 text-center">
-            <div id="adminAuth">
-                <h2 class="text-xs font-bold uppercase tracking-[0.5em] mb-8">Console Access</h2>
-                <input type="password" id="adminPass" placeholder="PASSWORD" class="w-full border-b-2 border-gray-200 py-4 text-center outline-none focus:border-black transition-all bg-transparent">
-                <button onclick="login()" class="w-full mt-8 bg-black text-white py-4 font-bold uppercase tracking-[0.2em] text-[10px]">Login</button>
-                <button onclick="closeModals()" class="mt-4 text-[10px] text-gray-400">Cancel</button>
-            </div>
-            <div id="adminSettings" class="hidden text-left">
-                <h2 class="font-bold mb-8">Admin Settings</h2>
-                <button onclick="logout()" class="text-red-500 text-[10px] font-bold">Logout</button>
-            </div>
-        </div>
-    </div>
-
     <button onclick="toggleAdmin()" class="admin-cog">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#666" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ccc" stroke-width="2"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
     </button>
 
     <script>
@@ -279,12 +308,44 @@
             if (document.getElementById('adminPass').value === "Bento2026") { 
                 document.getElementById('adminAuth').classList.add('hidden');
                 document.getElementById('adminSettings').classList.remove('hidden');
-            } else { alert("Incorrect Password"); }
+            } else { alert("Access Denied."); }
         }
         function logout() {
             document.getElementById('adminAuth').classList.remove('hidden');
             document.getElementById('adminSettings').classList.add('hidden');
             document.getElementById('adminPass').value = '';
+        }
+
+        // Drag & Drop Logic
+        let dropArea = document.getElementById('drop-area');
+        ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+            dropArea.addEventListener(eventName, preventDefaults, false);
+        });
+        function preventDefaults (e) { e.preventDefault(); e.stopPropagation(); }
+        ['dragenter', 'dragover'].forEach(eventName => {
+            dropArea.addEventListener(eventName, () => dropArea.classList.add('highlight'), false);
+        });
+        ['dragleave', 'drop'].forEach(eventName => {
+            dropArea.addEventListener(eventName, () => dropArea.classList.remove('highlight'), false);
+        });
+        dropArea.addEventListener('drop', handleDrop, false);
+        function handleDrop(e) {
+            let dt = e.dataTransfer;
+            let files = dt.files;
+            handleFiles(files);
+        }
+        function handleFiles(files) {
+            ([...files]).forEach(previewFile);
+        }
+        function previewFile(file) {
+            let reader = new FileReader();
+            reader.readAsDataURL(file);
+            reader.onloadend = function() {
+                let img = document.createElement('img');
+                img.src = reader.result;
+                img.className = "w-full aspect-square object-cover rounded shadow-sm border-2 border-white";
+                document.getElementById('gallery').appendChild(img);
+            }
         }
     </script>
 </body>
